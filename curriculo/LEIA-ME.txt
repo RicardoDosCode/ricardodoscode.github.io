@@ -1,0 +1,2 @@
+Coloque aqui o seu currículo em PDF (ex.: curriculo.pdf).
+Depois, em conteudo/conteudo.json, preencha:  "curriculo": "curriculo/curriculo.pdf"

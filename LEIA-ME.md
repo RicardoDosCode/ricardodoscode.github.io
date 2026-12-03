@@ -16,3 +16,13 @@ Para atualizar depois: abra o arquivo no GitHub, clique no lápis (✎), edite e
 - Projeto novo: copie a pasta `nuv-dindins`, renomeie e adicione o nome em `projetos/projetos.json`.
 
 Dica: o site precisa ser aberto por um endereço (GitHub Pages, Netlify). Abrindo o index.html direto do computador, o conteúdo não carrega.
+
+## Atualizar o currículo
+1. No GitHub, abra a pasta `curriculo`.
+2. Clique em **Add file → Upload files** e envie o novo PDF **com o nome `curriculo.pdf`** (o mesmo nome). Ele substitui o antigo.
+3. Clique em **Commit changes**. Em 1 ou 2 minutos o botão "Currículo.pdf" do site já baixa a versão nova.
+
+Se quiser outro nome de arquivo, troque o campo `"curriculo"` em `conteudo/conteudo.json`.
+
+## Formulário de contato
+As mensagens chegam no seu e-mail pelo Formspree. O endereço do formulário fica em `conteudo/conteudo.json`, no campo `"formspree"`. Na primeira mensagem, o Formspree pede para você confirmar o e-mail.

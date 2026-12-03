@@ -6,227 +6,735 @@
     "email": "riclol321@gmail.com",
     "linkedin": "https://www.linkedin.com/in/ricardo-carneiro-barbosa-24990724a/",
     "github": "https://github.com/RicardoDosCode",
-    "cargo": { "pt": "Dados & Automação", "en": "Data & Automation" },
-    "proximoPasso": { "pt": "próximo passo: IA", "en": "next step: AI" },
-    "agora": { "pt": "Estagiário de Dados · Giga+", "en": "Data Intern · Giga+" },
-    "cidade": { "pt": "Fortaleza, CE · Brasil", "en": "Fortaleza, CE · Brazil" },
-    "estudo": { "pt": "Administração · UFC (2022–2027)", "en": "Business Admin · UFC (2022–2027)" }
+    "cargo": {
+      "pt": "Dados & Automação",
+      "en": "Data & Automation"
+    },
+    "proximoPasso": {
+      "pt": "próximo passo: IA",
+      "en": "next step: AI"
+    },
+    "agora": {
+      "pt": "Estagiário de Dados · Giga+",
+      "en": "Data Intern · Giga+"
+    },
+    "cidade": {
+      "pt": "Fortaleza, CE · Brasil",
+      "en": "Fortaleza, CE · Brazil"
+    },
+    "estudo": {
+      "pt": "Administração · UFC (2022–2027)",
+      "en": "Business Admin · UFC (2022–2027)"
+    },
+    "instagramNuv": "https://instagram.com/nuvgourmet"
   },
-
   "config": {
-    "curriculo": "",
-    "formspree": ""
+    "curriculo": "curriculo/curriculo.pdf",
+    "formspree": "https://formspree.io/f/mvkaelwr"
   },
-
   "numeros": [
-    { "valor": "70%", "texto": { "pt": "processos automatizados", "en": "processes automated" }, "fonte": { "pt": "Ambev · Gente e Gestão", "en": "Ambev · People & Mgmt" } },
-    { "valor": "48", "texto": { "pt": "operações batendo meta", "en": "operations on target" }, "fonte": { "pt": "Ambev · Trade Marketing", "en": "Ambev · Trade Marketing" } },
-    { "valor": "+600", "texto": { "pt": "chamados atendidos", "en": "tickets solved" }, "fonte": { "pt": "Exército · suporte de TI", "en": "Army · IT support" } }
+    {
+      "valor": "70%",
+      "texto": {
+        "pt": "processos automatizados",
+        "en": "processes automated"
+      },
+      "fonte": {
+        "pt": "Ambev · Gente e Gestão",
+        "en": "Ambev · People & Mgmt"
+      }
+    },
+    {
+      "valor": "48",
+      "texto": {
+        "pt": "operações batendo meta",
+        "en": "operations on target"
+      },
+      "fonte": {
+        "pt": "Ambev · Trade Marketing",
+        "en": "Ambev · Trade Marketing"
+      }
+    },
+    {
+      "valor": "+600",
+      "texto": {
+        "pt": "chamados atendidos",
+        "en": "tickets solved"
+      },
+      "fonte": {
+        "pt": "Exército · suporte de TI",
+        "en": "Army · IT support"
+      }
+    }
   ],
-
   "trajetoria": [
-    { "pt": "Exército", "en": "Army" },
-    { "pt": "Ambev", "en": "Ambev" },
-    { "pt": "Giga+", "en": "Giga+", "atual": true },
-    { "pt": "IA ?", "en": "AI ?", "proximo": true }
+    {
+      "pt": "Exército",
+      "en": "Army"
+    },
+    {
+      "pt": "Ambev",
+      "en": "Ambev"
+    },
+    {
+      "pt": "Giga+",
+      "en": "Giga+",
+      "atual": true
+    },
+    {
+      "pt": "IA ?",
+      "en": "AI ?",
+      "proximo": true
+    }
   ],
-
   "experiencias": [
     {
       "empresa": "Giga+",
-      "cargo": { "pt": "Estagiário de Dados · Fiscal", "en": "Data Intern · Tax" },
+      "cargo": {
+        "pt": "Estagiário de Dados · Fiscal",
+        "en": "Data Intern · Tax"
+      },
       "inicio": "2026-10",
       "fim": null,
-      "local": { "pt": "Fortaleza, CE", "en": "Fortaleza, Brazil" },
+      "local": {
+        "pt": "Fortaleza, CE",
+        "en": "Fortaleza, Brazil"
+      },
       "resumo": {
         "pt": "Meu papel é facilitar a vida de todo o setor fiscal: automatizar processos muito manuais para que o time foque menos no operacional e mais no tático e estratégico.",
         "en": "My role is to make life easier for the whole tax team: automating very manual processes so the team spends less time on operations and more on tactics and strategy."
       },
       "destaques": [
-        { "pt": "Desenvolvo BIs de consulta de guias e esboços fiscais.", "en": "I build lookup dashboards for tax payment slips and drafts." },
-        { "pt": "Automatizo rotinas que envolvem SAP Business One e notas fiscais.", "en": "I automate routines involving SAP Business One and invoices." },
-        { "pt": "Uso IA generativa (Claude e Gemini) para acelerar análises e automações.", "en": "I use generative AI (Claude and Gemini) to speed up analysis and automation." }
+        {
+          "pt": "Desenvolvo BIs de consulta de guias e esboços fiscais.",
+          "en": "I build lookup dashboards for tax payment slips and drafts."
+        },
+        {
+          "pt": "Automatizo rotinas que envolvem SAP Business One e notas fiscais.",
+          "en": "I automate routines involving SAP Business One and invoices."
+        },
+        {
+          "pt": "Uso IA generativa (Claude e Gemini) para acelerar análises e automações.",
+          "en": "I use generative AI (Claude and Gemini) to speed up analysis and automation."
+        }
       ],
-      "ferramentas": ["SAP Business One", "ROIT", "Excel", "Power BI", "Databricks", "Claude", "Gemini"]
+      "ferramentas": [
+        "SAP Business One",
+        "ROIT",
+        "Excel",
+        "Power BI",
+        "Databricks",
+        "Claude",
+        "Gemini"
+      ]
     },
     {
       "empresa": "Ambev",
-      "cargo": { "pt": "Técnico de Trade Marketing", "en": "Trade Marketing Technician" },
+      "cargo": {
+        "pt": "Técnico de Trade Marketing",
+        "en": "Trade Marketing Technician"
+      },
       "inicio": "2025-06",
       "fim": "2026-07",
-      "local": { "pt": "Fortaleza, CE · Norte e Nordeste", "en": "Fortaleza · North & Northeast Brazil" },
+      "local": {
+        "pt": "Fortaleza, CE · Norte e Nordeste",
+        "en": "Fortaleza · North & Northeast Brazil"
+      },
       "resumo": {
         "pt": "Fui efetivado depois de me destacar em Gente e Gestão. No escritório regional, acompanhava KPIs de Trade de CDDs, CDLs e revendas de todo o Norte e Nordeste, e cuidava do envio de materiais para operações e pontos de venda com base em dados.",
         "en": "I was hired full-time after standing out in People & Management. At the regional office I tracked Trade KPIs for distribution centers, logistics centers and resellers across the North and Northeast, and managed data-driven shipping of materials to operations and points of sale."
       },
       "destaques": [
-        { "pt": "Estruturei dashboards automatizados, elevando a visibilidade de KPIs e a eficiência da entrega logística em 45%.", "en": "Built automated dashboards that raised KPI visibility and logistics delivery efficiency by 45%." },
-        { "pt": "Padronizei a distribuição e execução nos clientes, reduzindo em 30% o tempo de análise do envio de materiais.", "en": "Standardized distribution and in-store execution, cutting material shipping analysis time by 30%." },
-        { "pt": "Capacitei equipes regionais, garantindo 48 operações dentro da meta.", "en": "Trained regional teams, keeping 48 operations on target." }
+        {
+          "pt": "Estruturei dashboards automatizados, elevando a visibilidade de KPIs e a eficiência da entrega logística em 45%.",
+          "en": "Built automated dashboards that raised KPI visibility and logistics delivery efficiency by 45%."
+        },
+        {
+          "pt": "Padronizei a distribuição e execução nos clientes, reduzindo em 30% o tempo de análise do envio de materiais.",
+          "en": "Standardized distribution and in-store execution, cutting material shipping analysis time by 30%."
+        },
+        {
+          "pt": "Capacitei equipes regionais, garantindo 48 operações dentro da meta.",
+          "en": "Trained regional teams, keeping 48 operations on target."
+        }
       ],
-      "ferramentas": ["Power BI", "Excel", "PowerPoint", "Canva"]
+      "ferramentas": [
+        "Power BI",
+        "Excel",
+        "PowerPoint",
+        "Canva"
+      ]
     },
     {
       "empresa": "Ambev",
-      "cargo": { "pt": "Jovem Aprendiz · Gente e Gestão", "en": "Young Apprentice · People & Management" },
+      "cargo": {
+        "pt": "Jovem Aprendiz · Gente e Gestão",
+        "en": "Young Apprentice · People & Management"
+      },
       "inicio": "2024-06",
       "fim": "2025-06",
-      "local": { "pt": "CDD Barra do Ceará, Fortaleza", "en": "Distribution center, Fortaleza" },
+      "local": {
+        "pt": "CDD Barra do Ceará, Fortaleza",
+        "en": "Distribution center, Fortaleza"
+      },
       "resumo": {
         "pt": "Dava suporte à operação e ao time de vendas: treinamentos de benefícios, onboarding, dúvidas de remuneração fixa e variável, análises de engajamento e materiais para a liderança.",
         "en": "I supported operations and the sales team: benefits training, onboarding, fixed and variable pay questions, engagement analysis and materials for leadership."
       },
       "destaques": [
-        { "pt": "Padronizei e automatizei 70% dos processos da área, incluindo análises em Excel e Power BI.", "en": "Standardized and automated 70% of the department's processes, including Excel and Power BI analysis." },
-        { "pt": "Realizei mais de 25 treinamentos (ponto, remuneração, benefícios, bem-estar).", "en": "Delivered 25+ training sessions (timekeeping, pay, benefits, wellbeing)." },
-        { "pt": "Dei suporte a 100% dos funcionários da operação, com 95% de feedbacks positivos.", "en": "Supported 100% of operations staff, with 95% positive feedback." }
+        {
+          "pt": "Padronizei e automatizei 70% dos processos da área, incluindo análises em Excel e Power BI.",
+          "en": "Standardized and automated 70% of the department's processes, including Excel and Power BI analysis."
+        },
+        {
+          "pt": "Realizei mais de 25 treinamentos (ponto, remuneração, benefícios, bem-estar).",
+          "en": "Delivered 25+ training sessions (timekeeping, pay, benefits, wellbeing)."
+        },
+        {
+          "pt": "Dei suporte a 100% dos funcionários da operação, com 95% de feedbacks positivos.",
+          "en": "Supported 100% of operations staff, with 95% positive feedback."
+        }
       ],
-      "ferramentas": ["SQL", "Excel", "Power BI", "PowerPoint", "Canva", "Office"]
+      "ferramentas": [
+        "SQL",
+        "Excel",
+        "Power BI",
+        "PowerPoint",
+        "Canva",
+        "Office"
+      ]
     },
     {
-      "empresa": { "pt": "Exército Brasileiro", "en": "Brazilian Army" },
-      "cargo": { "pt": "Soldado · Suporte de TI", "en": "Soldier · IT Support" },
+      "empresa": {
+        "pt": "Exército Brasileiro",
+        "en": "Brazilian Army"
+      },
+      "cargo": {
+        "pt": "Soldado · Suporte de TI",
+        "en": "Soldier · IT Support"
+      },
       "inicio": "2021-03",
       "fim": "2023-03",
-      "local": { "pt": "23º Batalhão de Caçadores, Fortaleza", "en": "23rd Infantry Battalion, Fortaleza" },
+      "local": {
+        "pt": "23º Batalhão de Caçadores, Fortaleza",
+        "en": "23rd Infantry Battalion, Fortaleza"
+      },
       "resumo": {
         "pt": "No setor de informática, cuidava do hardware e do software do quartel: manutenção dos computadores, atendimento de chamados por prioridade e treinamentos de ferramentas.",
         "en": "In the IT department I handled hardware and software for the whole base: computer maintenance, prioritized support tickets and tool training."
       },
       "destaques": [
-        { "pt": "Implementei rotinas de manutenção preventiva e corretiva, reduzindo em 15% o tempo de máquinas paradas.", "en": "Set up preventive and corrective maintenance routines, cutting machine downtime by 15%." },
-        { "pt": "Atendi mais de 600 chamados, com 97% de satisfação.", "en": "Solved 600+ tickets with 97% satisfaction." },
-        { "pt": "Realizei mais de 10 treinamentos de hardware e software para vários setores.", "en": "Delivered 10+ hardware and software training sessions across departments." }
+        {
+          "pt": "Implementei rotinas de manutenção preventiva e corretiva, reduzindo em 15% o tempo de máquinas paradas.",
+          "en": "Set up preventive and corrective maintenance routines, cutting machine downtime by 15%."
+        },
+        {
+          "pt": "Atendi mais de 600 chamados, com 97% de satisfação.",
+          "en": "Solved 600+ tickets with 97% satisfaction."
+        },
+        {
+          "pt": "Realizei mais de 10 treinamentos de hardware e software para vários setores.",
+          "en": "Delivered 10+ hardware and software training sessions across departments."
+        }
       ],
-      "ferramentas": ["Hardware", "Excel", "Word"]
+      "ferramentas": [
+        "Hardware",
+        "Excel",
+        "Word"
+      ]
     }
   ],
-
   "formacao": {
-    "curso": { "pt": "Bacharelado em Administração", "en": "Bachelor's in Business Administration" },
-    "instituicao": { "pt": "Universidade Federal do Ceará (UFC)", "en": "Federal University of Ceará (UFC)" },
+    "curso": {
+      "pt": "Bacharelado em Administração",
+      "en": "Bachelor's in Business Administration"
+    },
+    "instituicao": {
+      "pt": "Universidade Federal do Ceará (UFC)",
+      "en": "Federal University of Ceará (UFC)"
+    },
     "inicio": "2022-08",
     "fim": "2027-12"
   },
-
   "extracurriculares": [
     {
       "org": "Inova Empresa Júnior",
-      "papel": { "pt": "Consultor comercial e de projetos", "en": "Sales & project consultant" },
+      "papel": {
+        "pt": "Consultor comercial e de projetos",
+        "en": "Sales & project consultant"
+      },
       "descricao": {
         "pt": "Empresa de consultoria feita só por alunos. Eu prospectava clientes, fazia reuniões e propostas, cuidava de uma carteira e também executava as consultorias.",
         "en": "A consulting firm run entirely by students. I prospected clients, ran meetings and proposals, managed a portfolio and delivered the consulting work."
       },
       "projetos": [
         {
-          "titulo": { "pt": "Recrutamento e seleção · Open Tennis", "en": "Recruitment · Open Tennis" },
-          "descricao": { "pt": "Conduzi a seleção de ponta a ponta para duas vagas: triagem, divulgação e entrevistas.", "en": "Ran the hiring process end to end for two roles: screening, job posting and interviews." },
+          "titulo": {
+            "pt": "Recrutamento e seleção · Open Tennis",
+            "en": "Recruitment · Open Tennis"
+          },
+          "descricao": {
+            "pt": "Conduzi a seleção de ponta a ponta para duas vagas: triagem, divulgação e entrevistas.",
+            "en": "Ran the hiring process end to end for two roles: screening, job posting and interviews."
+          },
           "metricas": [
-            { "valor": "2", "texto": { "pt": "vagas fechadas", "en": "roles filled" } },
-            { "valor": "17", "texto": { "pt": "dias", "en": "days" } },
-            { "valor": "100%", "texto": { "pt": "seguem na empresa", "en": "still employed" } }
+            {
+              "valor": "2",
+              "texto": {
+                "pt": "vagas fechadas",
+                "en": "roles filled"
+              }
+            },
+            {
+              "valor": "17",
+              "texto": {
+                "pt": "dias",
+                "en": "days"
+              }
+            },
+            {
+              "valor": "100%",
+              "texto": {
+                "pt": "seguem na empresa",
+                "en": "still employed"
+              }
+            }
           ]
         },
         {
-          "titulo": { "pt": "Mapeamento de processos · doceria", "en": "Process mapping · sweet shop" },
-          "descricao": { "pt": "Com o boom do delivery na pandemia, mapeamos e padronizamos os processos de cozinha, atendimento e entrega.", "en": "With the pandemic delivery boom, we mapped and standardized kitchen, service and delivery processes." },
+          "titulo": {
+            "pt": "Mapeamento de processos · doceria",
+            "en": "Process mapping · sweet shop"
+          },
+          "descricao": {
+            "pt": "Com o boom do delivery na pandemia, mapeamos e padronizamos os processos de cozinha, atendimento e entrega.",
+            "en": "With the pandemic delivery boom, we mapped and standardized kitchen, service and delivery processes."
+          },
           "metricas": [
-            { "valor": "−75%", "texto": { "pt": "tempo de espera", "en": "wait time" } },
-            { "valor": "+47%", "texto": { "pt": "pedidos certos", "en": "order accuracy" } },
-            { "valor": "8→0", "texto": { "pt": "entregas erradas/mês", "en": "wrong deliveries/month" } }
+            {
+              "valor": "−75%",
+              "texto": {
+                "pt": "tempo de espera",
+                "en": "wait time"
+              }
+            },
+            {
+              "valor": "+47%",
+              "texto": {
+                "pt": "pedidos certos",
+                "en": "order accuracy"
+              }
+            },
+            {
+              "valor": "8→0",
+              "texto": {
+                "pt": "entregas erradas/mês",
+                "en": "wrong deliveries/month"
+              }
+            }
           ]
         }
       ]
     },
     {
-      "org": { "pt": "Centro Acadêmico de Administração (CAADM)", "en": "Business Admin Student Union (CAADM)" },
-      "papel": { "pt": "Coordenador de projetos", "en": "Project coordinator" },
+      "org": {
+        "pt": "Centro Acadêmico de Administração (CAADM)",
+        "en": "Business Admin Student Union (CAADM)"
+      },
+      "papel": {
+        "pt": "Coordenador de projetos",
+        "en": "Project coordinator"
+      },
       "descricao": {
         "pt": "Planejava e executava projetos que conectam alunos, faculdade e empresas.",
         "en": "Planned and ran projects connecting students, the university and companies."
       },
       "projetos": [
         {
-          "titulo": { "pt": "Feira das Startups", "en": "Startup Fair" },
-          "descricao": { "pt": "Um dia de estandes na faculdade para startups do Ceará apresentarem seus negócios e buscarem talentos.", "en": "A day of booths on campus for startups from Ceará to pitch and find talent." },
+          "titulo": {
+            "pt": "Feira das Startups",
+            "en": "Startup Fair"
+          },
+          "descricao": {
+            "pt": "Um dia de estandes na faculdade para startups do Ceará apresentarem seus negócios e buscarem talentos.",
+            "en": "A day of booths on campus for startups from Ceará to pitch and find talent."
+          },
           "metricas": [
-            { "valor": "10", "texto": { "pt": "startups", "en": "startups" } },
-            { "valor": "250", "texto": { "pt": "alunos", "en": "students" } },
-            { "valor": "97%", "texto": { "pt": "satisfação", "en": "satisfaction" } }
+            {
+              "valor": "10",
+              "texto": {
+                "pt": "startups",
+                "en": "startups"
+              }
+            },
+            {
+              "valor": "250",
+              "texto": {
+                "pt": "alunos",
+                "en": "students"
+              }
+            },
+            {
+              "valor": "97%",
+              "texto": {
+                "pt": "satisfação",
+                "en": "satisfaction"
+              }
+            }
           ]
         },
         {
-          "titulo": { "pt": "Semana da Administração", "en": "Business Admin Week" },
-          "descricao": { "pt": "Uma semana de palestras e dinâmicas com grandes empresas do Brasil e do mundo.", "en": "A week of talks and workshops with major companies from Brazil and abroad." },
+          "titulo": {
+            "pt": "Semana da Administração",
+            "en": "Business Admin Week"
+          },
+          "descricao": {
+            "pt": "Uma semana de palestras e dinâmicas com grandes empresas do Brasil e do mundo.",
+            "en": "A week of talks and workshops with major companies from Brazil and abroad."
+          },
           "metricas": [
-            { "valor": "23", "texto": { "pt": "empresas", "en": "companies" } },
-            { "valor": "450–600", "texto": { "pt": "alunos", "en": "students" } },
-            { "valor": "5–10", "texto": { "pt": "vagas geradas", "en": "jobs created" } },
-            { "valor": "98%", "texto": { "pt": "satisfação", "en": "satisfaction" } }
+            {
+              "valor": "23",
+              "texto": {
+                "pt": "empresas",
+                "en": "companies"
+              }
+            },
+            {
+              "valor": "450–600",
+              "texto": {
+                "pt": "alunos",
+                "en": "students"
+              }
+            },
+            {
+              "valor": "5–10",
+              "texto": {
+                "pt": "vagas geradas",
+                "en": "jobs created"
+              }
+            },
+            {
+              "valor": "98%",
+              "texto": {
+                "pt": "satisfação",
+                "en": "satisfaction"
+              }
+            }
           ]
         }
       ]
     }
   ],
-
   "habilidades": [
     {
-      "categoria": { "pt": "Dados & BI", "en": "Data & BI" },
+      "categoria": {
+        "pt": "Dados & BI",
+        "en": "Data & BI"
+      },
       "itens": [
-        { "nome": "Excel avançado", "onde": "Giga+ · Ambev · Exército" },
-        { "nome": "Power BI", "onde": "Giga+ · Ambev" },
-        { "nome": "SQL", "onde": "Ambev" },
-        { "nome": "Databricks", "onde": "Giga+" },
-        { "nome": { "pt": "Dashboards & KPIs", "en": "Dashboards & KPIs" }, "onde": "Giga+ · Ambev" }
+        {
+          "nome": "Excel avançado",
+          "onde": "Giga+ · Ambev · Exército"
+        },
+        {
+          "nome": "Power BI",
+          "onde": "Giga+ · Ambev"
+        },
+        {
+          "nome": "SQL",
+          "onde": "Ambev"
+        },
+        {
+          "nome": "Python",
+          "onde": {
+            "pt": "Bootcamp · dados",
+            "en": "Bootcamp · data"
+          }
+        },
+        {
+          "nome": "Databricks",
+          "onde": "Giga+"
+        },
+        {
+          "nome": {
+            "pt": "Dashboards & KPIs",
+            "en": "Dashboards & KPIs"
+          },
+          "onde": "Giga+ · Ambev"
+        }
       ]
     },
     {
-      "categoria": { "pt": "Automação & sistemas", "en": "Automation & systems" },
+      "categoria": {
+        "pt": "Automação & sistemas",
+        "en": "Automation & systems"
+      },
       "itens": [
-        { "nome": "SAP Business One", "onde": "Giga+" },
-        { "nome": "ROIT", "onde": "Giga+" },
-        { "nome": { "pt": "Automação de processos", "en": "Process automation" }, "onde": "Giga+ · Ambev" },
-        { "nome": { "pt": "Mapeamento de processos", "en": "Process mapping" }, "onde": "Inova EJ" }
+        {
+          "nome": "SAP Business One",
+          "onde": "Giga+"
+        },
+        {
+          "nome": "ROIT",
+          "onde": "Giga+"
+        },
+        {
+          "nome": {
+            "pt": "Automação de processos",
+            "en": "Process automation"
+          },
+          "onde": "Giga+ · Ambev"
+        },
+        {
+          "nome": {
+            "pt": "Mapeamento de processos",
+            "en": "Process mapping"
+          },
+          "onde": "Inova EJ"
+        }
       ]
     },
     {
-      "categoria": { "pt": "Inteligência artificial", "en": "Artificial intelligence" },
+      "categoria": {
+        "pt": "Inteligência artificial",
+        "en": "Artificial intelligence"
+      },
       "itens": [
-        { "nome": "Claude", "onde": "Giga+" },
-        { "nome": "Gemini", "onde": "Giga+" },
-        { "nome": { "pt": "IA aplicada a rotinas", "en": "AI for everyday workflows" }, "onde": { "pt": "Giga+ · este portfólio", "en": "Giga+ · this portfolio" } }
+        {
+          "nome": "Claude",
+          "onde": "Giga+"
+        },
+        {
+          "nome": "Gemini",
+          "onde": "Giga+"
+        },
+        {
+          "nome": {
+            "pt": "IA aplicada a rotinas",
+            "en": "AI for everyday workflows"
+          },
+          "onde": {
+            "pt": "Giga+ · este portfólio",
+            "en": "Giga+ · this portfolio"
+          }
+        }
       ]
     },
     {
-      "categoria": { "pt": "Comunicação", "en": "Communication" },
+      "categoria": {
+        "pt": "Comunicação",
+        "en": "Communication"
+      },
       "itens": [
-        { "nome": { "pt": "PowerPoint avançado", "en": "Advanced PowerPoint" }, "onde": "Ambev" },
-        { "nome": "Canva", "onde": "Ambev" },
-        { "nome": { "pt": "Pacote Office", "en": "Microsoft Office" }, "onde": "Ambev · Exército" },
-        { "nome": { "pt": "+35 treinamentos dados", "en": "35+ trainings delivered" }, "onde": "Ambev · Exército" }
+        {
+          "nome": {
+            "pt": "Inglês avançado (C1)",
+            "en": "Advanced English (C1)"
+          },
+          "onde": "EF SET"
+        },
+        {
+          "nome": {
+            "pt": "PowerPoint avançado",
+            "en": "Advanced PowerPoint"
+          },
+          "onde": "Ambev"
+        },
+        {
+          "nome": "Canva",
+          "onde": "Ambev"
+        },
+        {
+          "nome": {
+            "pt": "Pacote Office",
+            "en": "Microsoft Office"
+          },
+          "onde": "Ambev · Exército"
+        },
+        {
+          "nome": {
+            "pt": "+35 treinamentos dados",
+            "en": "35+ trainings delivered"
+          },
+          "onde": "Ambev · Exército"
+        }
       ]
     },
     {
-      "categoria": { "pt": "Negócios & pessoas", "en": "Business & people" },
+      "categoria": {
+        "pt": "Negócios & pessoas",
+        "en": "Business & people"
+      },
       "itens": [
-        { "nome": { "pt": "Consultoria", "en": "Consulting" }, "onde": "Inova EJ" },
-        { "nome": { "pt": "Vendas e prospecção", "en": "Sales & prospecting" }, "onde": "Inova EJ · NUV Dindins" },
-        { "nome": { "pt": "Recrutamento e seleção", "en": "Recruitment" }, "onde": "Inova EJ" },
-        { "nome": { "pt": "Organização de eventos", "en": "Event planning" }, "onde": "CAADM" },
-        { "nome": { "pt": "Suporte de TI", "en": "IT support" }, "onde": { "pt": "Exército", "en": "Army" } }
+        {
+          "nome": {
+            "pt": "Consultoria",
+            "en": "Consulting"
+          },
+          "onde": "Inova EJ"
+        },
+        {
+          "nome": {
+            "pt": "Vendas e prospecção",
+            "en": "Sales & prospecting"
+          },
+          "onde": "Inova EJ · NUV Dindins"
+        },
+        {
+          "nome": {
+            "pt": "Recrutamento e seleção",
+            "en": "Recruitment"
+          },
+          "onde": "Inova EJ"
+        },
+        {
+          "nome": {
+            "pt": "Organização de eventos",
+            "en": "Event planning"
+          },
+          "onde": "CAADM"
+        },
+        {
+          "nome": {
+            "pt": "Suporte de TI",
+            "en": "IT support"
+          },
+          "onde": {
+            "pt": "Exército",
+            "en": "Army"
+          }
+        }
+      ]
+    },
+    {
+      "categoria": {
+        "pt": "Certificados",
+        "en": "Certificates"
+      },
+      "itens": [
+        {
+          "nome": "Data Analytics Pro",
+          "onde": "Google"
+        },
+        {
+          "nome": "Google AI Essentials",
+          "onde": "Google"
+        },
+        {
+          "nome": "Claude Avançado",
+          "onde": "Hashtag Treinamentos"
+        },
+        {
+          "nome": "Excel Avançado",
+          "onde": "Hashtag Treinamentos"
+        },
+        {
+          "nome": "BI com Excel",
+          "onde": "Alura"
+        },
+        {
+          "nome": "Python Bootcamp",
+          "onde": "Udemy"
+        },
+        {
+          "nome": "Power BI Avançado",
+          "onde": "Udemy"
+        },
+        {
+          "nome": "Gestão Ágil: Kanban e Scrum",
+          "onde": "Alura"
+        }
       ]
     }
   ],
-
   "aprendendo": [
-    { "nome": { "pt": "Inteligência Artificial", "en": "Artificial Intelligence" }, "nota": { "pt": "próximo passo da carreira", "en": "my next career step" } }
+    {
+      "nome": {
+        "pt": "Claude e IA generativa",
+        "en": "Claude & generative AI"
+      },
+      "nota": {
+        "pt": "uso diário e curso avançado",
+        "en": "daily use and advanced course"
+      }
+    },
+    {
+      "nome": {
+        "pt": "Automação com IA",
+        "en": "AI automation"
+      },
+      "nota": {
+        "pt": "fluxos que tiram o trabalho repetitivo",
+        "en": "workflows that remove repetitive work"
+      }
+    },
+    {
+      "nome": {
+        "pt": "Agentes de IA",
+        "en": "AI agents"
+      },
+      "nota": {
+        "pt": "próximo passo da carreira",
+        "en": "my next career step"
+      }
+    }
   ],
-
   "gostos": [
-    { "id": "anime", "titulo": { "pt": "Anime & mangá", "en": "Anime & manga" }, "texto": { "pt": "Maratono anime e leio mangá nas horas vagas.", "en": "I binge anime and read manga in my free time." } },
-    { "id": "viagem", "titulo": { "pt": "Viajar o mundo", "en": "Traveling the world" }, "texto": { "pt": "Conhecer lugares e culturas novas está sempre nos meus planos.", "en": "Seeing new places and cultures is always in my plans." } },
-    { "id": "musica", "titulo": { "pt": "Música indie", "en": "Indie music" }, "texto": { "pt": "A trilha sonora do meu trabalho e da minha vida.", "en": "The soundtrack to my work and my life." } },
-    { "id": "volei", "titulo": { "pt": "Vôlei", "en": "Volleyball" }, "texto": { "pt": "Jogar ou assistir, sempre vale.", "en": "Playing or watching, always worth it." } },
-    { "id": "basquete", "titulo": { "pt": "Basquete", "en": "Basketball" }, "texto": { "pt": "Quadra, bola e um bom jogo.", "en": "A court, a ball and a good game." } }
+    {
+      "id": "anime",
+      "titulo": {
+        "pt": "Anime & mangá",
+        "en": "Anime & manga"
+      },
+      "texto": {
+        "pt": "Maratono anime e leio mangá nas horas vagas.",
+        "en": "I binge anime and read manga in my free time."
+      }
+    },
+    {
+      "id": "viagem",
+      "titulo": {
+        "pt": "Viajar o mundo",
+        "en": "Traveling the world"
+      },
+      "texto": {
+        "pt": "Conhecer lugares e culturas novas está sempre nos meus planos.",
+        "en": "Seeing new places and cultures is always in my plans."
+      }
+    },
+    {
+      "id": "musica",
+      "titulo": {
+        "pt": "Música indie",
+        "en": "Indie music"
+      },
+      "texto": {
+        "pt": "A trilha sonora do meu trabalho e da minha vida.",
+        "en": "The soundtrack to my work and my life."
+      }
+    },
+    {
+      "id": "volei",
+      "titulo": {
+        "pt": "Vôlei",
+        "en": "Volleyball"
+      },
+      "texto": {
+        "pt": "Jogar ou assistir, sempre vale.",
+        "en": "Playing or watching, always worth it."
+      }
+    },
+    {
+      "id": "basquete",
+      "titulo": {
+        "pt": "Basquete",
+        "en": "Basketball"
+      },
+      "texto": {
+        "pt": "Quadra, bola e um bom jogo.",
+        "en": "A court, a ball and a good game."
+      }
+    }
   ]
 }

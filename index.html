@@ -458,7 +458,7 @@ const I18N = {
     goProjects:"Ver projetos", goContact:"Falar comigo", status:"perfil.txt · atualizado em nov/2026",
     todos:"Todos", ia:"IA", automacao:"Automação", dados:"Dados",
     soon:"em breve", newProj:"próximo projeto", noneHere:"Nenhum projeto nesta categoria ainda.", projStatus:n=>`${n} item(ns)`,
-    cPhone:"telefone", cEmail:"e-mail", cLinkedin:"linkedin", cGithub:"github", copy:"copiar", copied:"copiado!", open:"abrir ↗", ghSoon:"em breve",
+    cPhone:"telefone", cEmail:"e-mail", cLinkedin:"linkedin", cGithub:"github", cInsta:"instagram da NUV", copy:"copiar", copied:"copiado!", open:"abrir ↗", ghSoon:"em breve",
     contactIntro:"Recrutador ou cliente? Me chama por qualquer um destes canais, ou deixe uma mensagem aqui embaixo.",
     fName:"seu nome", fEmail:"seu e-mail", fMsg:"mensagem", fSend:"Enviar mensagem", fSending:"enviando...", fOk:"Mensagem enviada! Respondo em breve.", fErr:"Não consegui enviar agora. Tente pelo e-mail acima.",
     fOff:"O envio pelo formulário ainda não está ativado. Copie sua mensagem e mande para o e-mail acima.", fCopy:"Copiar mensagem", fFill:"Preencha nome, e-mail e mensagem.",
@@ -483,7 +483,7 @@ const I18N = {
     goProjects:"See projects", goContact:"Get in touch", status:"profile.txt · updated nov/2026",
     todos:"All", ia:"AI", automacao:"Automation", dados:"Data",
     soon:"coming soon", newProj:"next project", noneHere:"No projects in this category yet.", projStatus:n=>`${n} item(s)`,
-    cPhone:"phone", cEmail:"e-mail", cLinkedin:"linkedin", cGithub:"github", copy:"copy", copied:"copied!", open:"open ↗", ghSoon:"coming soon",
+    cPhone:"phone", cEmail:"e-mail", cLinkedin:"linkedin", cGithub:"github", cInsta:"NUV on Instagram", copy:"copy", copied:"copied!", open:"open ↗", ghSoon:"coming soon",
     contactIntro:"Recruiter or client? Reach me on any of these channels, or leave a message below.",
     fName:"your name", fEmail:"your e-mail", fMsg:"message", fSend:"Send message", fSending:"sending...", fOk:"Message sent! I'll reply soon.", fErr:"Couldn't send right now. Please use the e-mail above.",
     fOff:"The form isn't active yet. Copy your message and send it to the e-mail above.", fCopy:"Copy message", fFill:"Fill in name, e-mail and message.",
@@ -719,7 +719,7 @@ function buildIcons(){
 
 /* ---------- WINDOW MANAGER ---------- */
 const wins = {}; let z = 10, cascade = 0;
-const SIZES = { about:[760,560], projects:[640,460], contact:[560,560], exp:[800,540], edu:[780,580], skills:[740,540], likes:[660,560], cv:[460,380], settings:[520,560], proj:[860,600] };
+const SIZES = { about:[760,560], projects:[640,460], contact:[560,620], exp:[800,540], edu:[780,580], skills:[740,540], likes:[660,560], cv:[460,380], settings:[520,560], proj:[860,600] };
 function winTitle(id){
   if(id.startsWith("proj:")){ const p = PROJ.find(x=>"proj:"+x.slug===id); return p ? P(p).meta.titulo || p.slug : id }
   return t("w_"+id);
@@ -951,7 +951,8 @@ UI.contact = (w, body) => {
     ["cPhone", p.telefone, "copy"],
     ["cEmail", p.email, "copy"],
     ["cLinkedin", "ricardo-carneiro-barbosa", p.linkedin],
-    ["cGithub", p.github ? p.github.replace("https://","") : t("ghSoon"), p.github || ""]
+    ["cGithub", p.github ? p.github.replace("https://","") : t("ghSoon"), p.github || ""],
+    ["cInsta", "@nuvgourmet", p.instagramNuv || ""]
   ];
   const keep = w.form || {};
   body.innerHTML = `<div class="pad"><p class="txt">${t("contactIntro")}</p><dl style="margin:0">

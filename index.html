@@ -289,8 +289,11 @@ a{color:var(--blue)}
 .proj aside{border-left:3px solid var(--line);background:var(--blue-soft);padding:16px;display:flex;flex-direction:column;gap:14px}
 .proj aside h5{margin:0 0 4px;font-family:var(--f-pixel);font-size:16px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:400}
 .proj aside p{margin:0;font-family:var(--f-pixel);font-size:19px}
-.gallery .big{aspect-ratio:4/3;max-width:460px;border:2px solid var(--line);background:var(--blue-soft);display:grid;place-items:center;overflow:hidden}
-.gallery .big img{width:100%;height:100%;object-fit:contain}
+.gallery .big{aspect-ratio:1/1;max-width:440px;border:2px solid var(--line);background:var(--blue-soft);display:grid;place-items:center;overflow:hidden}
+.gallery .big{position:relative}
+.gallery .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.file .thumb{overflow:hidden}
+.file .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumbs{display:flex;gap:6px;overflow-x:auto;padding-top:6px}
 .thumbs button{flex:none;width:72px;height:48px;border:2px solid var(--line);padding:0;background:var(--blue-soft);overflow:hidden}
 .thumbs button[aria-selected="true"]{outline:3px solid var(--dot-y)}
@@ -794,7 +797,7 @@ function copyText(text, btn, label, fallbackEl){
   const done = () => { btn.textContent = t("copied"); setTimeout(()=>btn.textContent=label,1400) };
   try{ navigator.clipboard.writeText(text).then(done, ()=>fallbackEl && selectText(fallbackEl)) }catch(e){ fallbackEl && selectText(fallbackEl) }
 }
-function nuvThumb(){ return `<img src="projetos/nuv-dindins/imagens/capa.svg" alt="">` }
+function nuvThumb(){ return `<img src="projetos/nuv-dindins/imagens/pudim.jpg" alt="">` }
 function projThumb(p, m){ return m.meta.capa ? `<img src="projetos/${p.slug}/imagens/${esc(m.meta.capa)}" alt="" loading="lazy">` : (p.slug==="nuv-dindins" ? nuvThumb() : ICONS.projects.replace("<svg",'<svg width="40%"')) }
 
 /* ---------- WINDOW CONTENT ---------- */

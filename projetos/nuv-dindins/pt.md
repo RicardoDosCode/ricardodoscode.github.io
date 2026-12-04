@@ -3,7 +3,7 @@ titulo: NUV Dindins
 categoria: dados
 ano: 2026
 resumo: Como uso dados para vender meus dindins
-capa:
+capa: capa.svg
 galeria:
 ferramentas: Painel interno próprio (Lovable), WhatsApp, Instagram, Excel
 links: Instagram @nuvgourmet|https://instagram.com/nuvgourmet
@@ -24,14 +24,14 @@ Um negócio pequeno vende por muitos caminhos ao mesmo tempo: condomínio, famí
 
 ## Decisões guiadas pelos dados
 - **Canal principal:** cerca de 90% das vendas vêm das entregas no condomínio, então planejo os disparos de WhatsApp e as promoções em volta dele.
-- **Eventos:** a feirinha do condomínio rende em média de R$ 100 a R$ 150 por evento, e já uso o histórico para planejar produção e estoque.
+- **Eventos:** a feirinha do condomínio é uma frente forte de faturamento, e já uso o histórico de cada evento para planejar produção e estoque.
 - **Margem por sabor:** com o lucro por unidade na mão, sei quais sabores empurrar (como o Pudim) e quais precisam de ajuste de preço antes de entrar em apps de delivery.
 - **Próximos passos:** estudar a viabilidade do iFood e do 99Food com preços recalculados para cobrir as taxas, e padronizar a produção para ganhar velocidade.
 
 ## Resultados
-Fechamento de **novembro de 2026**, o primeiro mês com meta:
+Fechamento de **novembro de 2026**, o primeiro mês com meta, contra o que planejei:
 
-- **Faturamento:** R$ 1.266,66, que é 127% da meta de R$ 1.000.
-- **Lucro:** R$ 685,74, que é 137% da meta de R$ 500.
-- **Dindins vendidos:** 204 unidades, que é 136% da meta de 150.
-- **Clientes:** cerca de 35, sendo 22 novos no mês, e 34% voltaram a comprar.
+- **Faturamento:** 127% da meta.
+- **Lucro:** 137% da meta.
+- **Dindins vendidos:** 136% da meta.
+- **Clientes:** 34% voltaram a comprar, e a maior parte da base foi conquistada no próprio mês.

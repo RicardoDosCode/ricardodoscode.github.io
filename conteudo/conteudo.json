@@ -23,8 +23,8 @@
       "en": "Fortaleza, CE · Brazil"
     },
     "estudo": {
-      "pt": "Administração · UFC (2022–2027)",
-      "en": "Business Admin · UFC (2022–2027)"
+      "pt": "Administração · UFC (2022–2028)",
+      "en": "Business Admin · UFC (2022–2028)"
     },
     "instagramNuv": "https://instagram.com/nuvgourmet"
   },
@@ -134,7 +134,7 @@
         "pt": "Técnico de Trade Marketing",
         "en": "Trade Marketing Technician"
       },
-      "inicio": "2025-06",
+      "inicio": "2025-08",
       "fim": "2026-07",
       "local": {
         "pt": "Fortaleza, CE · Norte e Nordeste",
@@ -172,7 +172,7 @@
         "en": "Young Apprentice · People & Management"
       },
       "inicio": "2024-06",
-      "fim": "2025-06",
+      "fim": "2025-08",
       "local": {
         "pt": "CDD Barra do Ceará, Fortaleza",
         "en": "Distribution center, Fortaleza"
@@ -254,14 +254,14 @@
       "en": "Federal University of Ceará (UFC)"
     },
     "inicio": "2022-08",
-    "fim": "2027-12"
+    "fim": "2028-12"
   },
   "extracurriculares": [
     {
       "org": "Inova Empresa Júnior",
       "papel": {
-        "pt": "Consultor comercial e de projetos",
-        "en": "Sales & project consultant"
+        "pt": "Consultor comercial e de projetos · jun/2023 – jun/2024",
+        "en": "Sales & project consultant · Jun 2023 – Jun 2024"
       },
       "descricao": {
         "pt": "Empresa de consultoria feita só por alunos. Eu prospectava clientes, fazia reuniões e propostas, cuidava de uma carteira e também executava as consultorias.",
@@ -342,8 +342,8 @@
         "en": "Business Admin Student Union (CAADM)"
       },
       "papel": {
-        "pt": "Coordenador de projetos",
-        "en": "Project coordinator"
+        "pt": "Coordenador de projetos · abr/2024 – mai/2025",
+        "en": "Project coordinator · Apr 2024 – May 2025"
       },
       "descricao": {
         "pt": "Planejava e executava projetos que conectam alunos, faculdade e empresas.",

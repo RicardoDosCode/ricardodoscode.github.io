@@ -3,7 +3,7 @@ titulo: NUV Dindins
 categoria: dados
 ano: 2026
 resumo: How I use data to sell my homemade popsicles
-capa:
+capa: capa.svg
 galeria:
 ferramentas: Custom internal dashboard (Lovable), WhatsApp, Instagram, Excel
 links: Instagram @nuvgourmet|https://instagram.com/nuvgourmet
@@ -24,14 +24,14 @@ A small business sells through many channels at once: the neighborhood condo, fa
 
 ## Decisions guided by data
 - **Main channel:** about 90% of sales come from deliveries inside the condo, so I plan WhatsApp broadcasts and promotions around it.
-- **Events:** the condo street fair brings in R$ 100 to R$ 150 per event on average, and I use the history to plan production and stock.
+- **Events:** the condo street fair is a strong revenue front, and I use each event's history to plan production and stock.
 - **Margin per flavor:** knowing profit per unit, I know which flavors to push (like Pudim) and which need a price fix before joining delivery apps.
 - **Next steps:** study iFood and 99Food with prices recalculated to cover fees, and standardize production to gain speed.
 
 ## Results
-Closing of **November 2026**, the first month with goals:
+Closing of **November 2026**, the first month with goals, against what I planned:
 
-- **Revenue:** R$ 1,266.66, which is 127% of the R$ 1,000 goal.
-- **Profit:** R$ 685.74, which is 137% of the R$ 500 goal.
-- **Dindins sold:** 204 units, which is 136% of the 150 goal.
-- **Customers:** about 35, 22 of them new this month, and 34% bought again.
+- **Revenue:** 127% of the goal.
+- **Profit:** 137% of the goal.
+- **Dindins sold:** 136% of the goal.
+- **Customers:** 34% bought again, and most of the base was won during the month itself.

@@ -3,8 +3,8 @@ titulo: NUV Dindins
 categoria: dados
 ano: 2026
 resumo: Como uso dados para vender meus dindins
-capa: pudim.jpg
-galeria: ninho-nutella.jpg, ovomaltine.jpg
+capa: capa.svg
+galeria: pudim.jpg, ninho-nutella.jpg, ovomaltine.jpg
 ferramentas: Painel interno próprio (Lovable), WhatsApp, Instagram, Excel
 links: Instagram @nuvgourmet|https://instagram.com/nuvgourmet
 status: publicado

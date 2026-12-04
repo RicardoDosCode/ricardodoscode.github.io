@@ -797,7 +797,7 @@ function copyText(text, btn, label, fallbackEl){
   const done = () => { btn.textContent = t("copied"); setTimeout(()=>btn.textContent=label,1400) };
   try{ navigator.clipboard.writeText(text).then(done, ()=>fallbackEl && selectText(fallbackEl)) }catch(e){ fallbackEl && selectText(fallbackEl) }
 }
-function nuvThumb(){ return `<img src="projetos/nuv-dindins/imagens/pudim.jpg" alt="">` }
+function nuvThumb(){ return `<img src="projetos/nuv-dindins/imagens/capa.svg" alt="">` }
 function projThumb(p, m){ return m.meta.capa ? `<img src="projetos/${p.slug}/imagens/${esc(m.meta.capa)}" alt="" loading="lazy">` : (p.slug==="nuv-dindins" ? nuvThumb() : ICONS.projects.replace("<svg",'<svg width="40%"')) }
 
 /* ---------- WINDOW CONTENT ---------- */
@@ -859,7 +859,7 @@ UI.projects = (w, body) => {
 
 UI.project = (w, body) => {
   const p = PROJ.find(x=>"proj:"+x.slug===w.id); if(!p){ body.innerHTML=""; return }
-  const m = P(p), imgs = [m.meta.capa, ...m.list("galeria")].filter(Boolean);
+  const m = P(p), imgs = [m.meta.capa && !/\.svg$/i.test(m.meta.capa) ? m.meta.capa : null, ...m.list("galeria")].filter(Boolean);
   w.gi = Math.min(w.gi||0, Math.max(0,imgs.length-1));
   const src = f => `projetos/${p.slug}/imagens/${esc(f)}`;
   const tools = m.list("ferramentas");

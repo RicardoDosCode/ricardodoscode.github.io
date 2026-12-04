@@ -3,8 +3,8 @@ titulo: NUV Dindins
 categoria: dados
 ano: 2026
 resumo: How I use data to sell my homemade popsicles
-capa: pudim.jpg
-galeria: ninho-nutella.jpg, ovomaltine.jpg
+capa: capa.svg
+galeria: pudim.jpg, ninho-nutella.jpg, ovomaltine.jpg
 ferramentas: Custom internal dashboard (Lovable), WhatsApp, Instagram, Excel
 links: Instagram @nuvgourmet|https://instagram.com/nuvgourmet
 status: publicado

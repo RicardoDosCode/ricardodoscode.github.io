@@ -222,6 +222,26 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   </div>
 </div></div>
 
+<!-- ============ CHAMADA DE LONGE ============ -->
+<style>
+#call{position:fixed;inset:0;z-index:6;background:var(--blue);display:grid;place-items:center;clip-path:circle(0% at 85% 80%);pointer-events:none;overflow:hidden}
+#call.on{pointer-events:auto}
+#call .rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,#1a80f0 0 10deg,var(--blue) 10deg 20deg);animation:spinR 18s linear infinite;opacity:.9}
+@keyframes spinR{to{transform:rotate(360deg)}}
+#call .txt{position:relative;text-align:center;padding:0 5vw 10vh}
+#call small{display:inline-block;font:700 clamp(20px,4vh,40px) var(--fd);color:var(--navy);background:var(--gold);border:4px solid var(--ink);border-radius:99px;padding:.15em .9em;box-shadow:5px 5px 0 var(--ink);margin-bottom:2vh}
+#call .l{display:block;font:400 clamp(56px,17vh,190px)/.95 var(--fs);color:var(--cream);text-shadow:0 .06em 0 var(--ink),.04em .06em 0 var(--ink);-webkit-text-stroke:.025em var(--ink);opacity:0;transform:scale(.3) rotate(-6deg)}
+#call .l.s{font-size:clamp(40px,10vh,110px)}
+#call .l.y{color:var(--gold)}
+#call.on .l{animation:lin .6s cubic-bezier(.3,1.7,.5,1) forwards}
+#call.on .l:nth-of-type(2){animation-delay:.18s}#call.on .l:nth-of-type(3){animation-delay:.36s}
+@keyframes lin{to{opacity:1;transform:none}}
+#call .arrow{position:absolute;bottom:3vh;left:50%;width:clamp(50px,10vh,100px);margin-left:calc(clamp(50px,10vh,100px)/-2);animation:arr .7s ease-in-out infinite alternate}
+@keyframes arr{to{transform:translateY(2.4vh)}}
+</style>
+<div id="call" aria-hidden="true"><div class="rays"></div><div class="txt"></div>
+<svg class="arrow" viewBox="0 0 60 60"><path d="M30 6v40M12 30l18 18 18-18" fill="none" stroke="#FEF4E2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 6v40M12 30l18 18 18-18" fill="none" stroke="#2E2466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".0"/></svg></div>
+
 <!-- ============ MASCOTE ============ -->
 <style>
 #pet{position:fixed;left:0;top:0;z-index:7;width:340px;height:340px;margin:-170px 0 0 -170px;will-change:transform;touch-action:none}
@@ -434,6 +454,29 @@ function closePix(){clearTimeout(pixT);if($('#pix').hidden)return;$('#pix').hidd
 $('#pixBtn').onclick=openPix;
 $('#pix').addEventListener('click',e=>{if(e.target.id==='pix'||e.target.closest('.x'))closePix()});
 
+/* ---------- chamada de longe: cartaz gigante a cada ~35s na tela inicial ---------- */
+const CALL_EVERY=window.__CALL_EVERY||35000,CALL_SHOW=4800;
+let callI=0,calling=false,lastCall=Date.now();
+const CALLS=()=>[
+  ['','DINDIN','GELADINHO','AQUI!'],
+  ...(st.promo?[['Promoção de hoje','LEVE 3','GANHE R$ 1','DE DESCONTO']]:[]),
+  ['Especial de Natal','CHOCOTONE','& PAVÊ','DA VOVÓ'],
+  ['','TÁ CALOR?','O DINDIN','RESOLVE!']];
+async function bigCall(){if(calling||mode!=='attract'||!$('#admin').hidden||Pet.dragging)return;calling=true;
+  const list=CALLS(),c=list[callI++%list.length],el=$('#call');
+  el.querySelector('.txt').innerHTML=(c[0]?`<small>${esc(c[0])}</small><br>`:'')+c.slice(1).map((l,i)=>`<span class="l${l.length>10?' s':''}${i===2?' y':''}">${esc(l)}</span>`).join('');
+  el.classList.add('on');$('#bubble').classList.remove('on');
+  await anim(el,[{clipPath:'circle(0% at 85% 80%)'},{clipPath:'circle(150% at 85% 80%)'}],{duration:650,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+  const py=innerHeight*.84,ps=Math.min(.95,innerHeight/900);Pet.mouth('happy');
+  const run=anim(Pet.el,[{transform:`translate(-200px,${py}px) scale(${ps})`},{transform:`translate(${innerWidth+220}px,${py}px) scale(${ps})`}],{duration:CALL_SHOW-500,easing:'linear',fill:'forwards'});
+  (async()=>{for(let k=0;k<4;k++)await Pet.jump()})();
+  setTimeout(()=>{const r=Pet.el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,['star','heart','spark'],12)},CALL_SHOW/2);
+  await wait(CALL_SHOW-700);
+  await anim(el,[{clipPath:'circle(150% at 85% 80%)'},{clipPath:'circle(0% at 15% 20%)'}],{duration:600,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+  el.classList.remove('on');Pet.el.getAnimations().forEach(a=>a.cancel());Pet.mouth('smile');lastCall=Date.now();calling=false;
+  if(mode==='attract'){const sp=stagePos();Pet.el.style.transform=`translate(-200px,${sp.y}px) scale(${sp.s})`;await Pet.toAttract();Pet.say('Viu? Vem pra cá!',2400);Pet.wave()}}
+$('#call').addEventListener('pointerdown',e=>{e.stopPropagation();const el=$('#call');el.getAnimations().forEach(a=>a.finish())});
+
 /* ---------- utilidades ---------- */
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -570,8 +613,9 @@ const ROUTINES=[
 ];
 let order=[];
 (async function loop(){while(true){await wait(5200+Math.random()*2500);
-  if(!$('#admin').hidden||Pet.dragging||mode==='game'||Date.now()-(window.__lt||0)<2500)continue;
-  try{if(mode==='attract'){if(!order.length)order=ROUTINES.map((_,i)=>i).sort(()=>Math.random()-.5);await ROUTINES[order.pop()]()}
+  if(!$('#admin').hidden||Pet.dragging||calling||mode==='game'||Date.now()-(window.__lt||0)<2500)continue;
+  try{if(mode==='attract'&&Date.now()-lastCall>CALL_EVERY&&Date.now()-(window.__lt||0)>8000){await bigCall()}
+    else if(mode==='attract'){if(!order.length)order=ROUTINES.map((_,i)=>i).sort(()=>Math.random()-.5);await ROUTINES[order.pop()]()}
     else if($('#sheet').hidden&&$('#pix').hidden){const r=Math.random();
       if(r<.3){Pet.say(pick(['Toca num sabor pra saber mais!','Pode pedir aqui na barraca!','Na dúvida? Pudim nunca erra.','Os de Natal são só nessa época, hein!','Aceitamos Pix! É só tocar em "Pagar com Pix".','O de batata tem 8 g de proteína, sabia?',...(st.promo?['Leva 3 que sai mais em conta! '+st.promo+'.']:[])]));await Pet.wave()}
       else if(r<.5){await pick([Pet.eat,Pet.dance,Pet.hatPop,Pet.shiver])()}

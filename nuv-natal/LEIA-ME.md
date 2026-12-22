@@ -19,3 +19,6 @@ A chave e o nome do recebedor ficam na constante `PIX` dentro do `index.html`. O
 
 ## Aparelho dividido
 O pedido fica só na memória e some ao voltar pra tela inicial, sozinho depois de um tempo parado (com aviso de 15 s). Nome, endereço e último pedido nunca são guardados.
+
+## Voos da Nuv
+Na tela inicial ela alterna uma cena no lugar e um voo (`VOOS` no `index.html`): volta na tela com looping, batida no vidro, busca de um sabor na vitrine, faixa com a promoção e esconde-esconde. Tocar nela no ar vale; botão embaixo dela continua funcionando. Com "remover animações" ligado no tablet, ela não voa.

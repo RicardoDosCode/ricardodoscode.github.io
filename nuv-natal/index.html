@@ -64,7 +64,7 @@ h1,h2,h3,p{margin:0;font-weight:400}h1,h2,h3{text-wrap:balance}
 .txt .sub{margin-top:1.3rem;font:500 1.45rem/1.35 var(--fb)}
 .ctas{display:flex;gap:1rem;margin-top:1.9rem}
 .arte{align-self:end;position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;margin-bottom:-1.5rem}
-#hbub{max-width:23rem;margin:0 0 1rem;font-size:1.5rem;text-align:center;padding:.7rem 1.2rem}#hbub::after{bottom:-.6rem;left:calc(50% - .5rem)}
+#hbub{z-index:2;max-width:23rem;margin:0 0 1rem;font-size:1.5rem;text-align:center;padding:.7rem 1.2rem}#hbub::after{bottom:-.6rem;left:calc(50% - .5rem)}
 #heroNuv{width:33rem;margin:0 -1rem}
 #hbub,#gbub{visibility:visible;transition:opacity .2s}.mudo{opacity:0}
 .vitrine{position:relative;display:grid;grid-template-columns:23.5rem repeat(4,minmax(0,1fr));gap:1.3rem;padding:0 3rem 1.9rem;background:linear-gradient(var(--sky) 3.4rem,transparent 3.4rem)}
@@ -84,6 +84,17 @@ h1,h2,h3,p{margin:0;font-weight:400}h1,h2,h3{text-wrap:balance}
 .vitrine .ticket{align-self:stretch}.vitrine .ticket h2{font-size:1.9rem}.vitrine .ticket p{font-size:1.2rem}
 #vjogo{display:flex;flex-direction:column;gap:.9rem;position:relative;z-index:1}#vjogo .ticket{flex:1}
 #play{min-height:3.5rem;font-size:1.25rem}
+
+/* voos da Nuv */
+#ar{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.puf{position:absolute;aspect-ratio:200/110;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 110'%3E%3Cpath fill='%23FFFDF8' stroke='%23C9C0E6' stroke-width='7' d='M30 100a28 28 0 0 1 4-56 38 38 0 0 1 70-18 32 32 0 0 1 56 16 30 30 0 0 1 10 58z'/%3E%3C/svg%3E") no-repeat center/contain}
+#vbub{position:absolute;left:0;top:0;z-index:6;max-width:25rem;font-size:1.6rem;text-align:center;padding:.7rem 1.2rem;pointer-events:none}#vbub::after{display:none}#vbub.novo{animation:none}
+.levado{position:absolute;pointer-events:auto;transform-origin:50% 0}
+.faixa{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.faixa .pano{fill:var(--gold);stroke:var(--navy);stroke-width:.24rem;stroke-linejoin:round}.faixa .som{fill:var(--navy);transform:translate(.4rem,.4rem)}.faixa .corda{fill:none;stroke:var(--navy);stroke-width:.2rem}
+.faixa text{font-family:var(--fd);font-weight:700;fill:var(--navy);text-anchor:middle}
+/* no lugar dela, flutua devagar */
+#heroNuv{animation:flutua 4.6s ease-in-out infinite}#heroNuv.voando{animation:none}@keyframes flutua{50%{translate:0 -.9rem}}
+.btn.chama{animation:chama .55s ease-in-out 5 alternate}@keyframes chama{to{transform:scale(1.08)}}
 
 /* ---------- cardápio ---------- */
 #menu{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--cream)}
@@ -227,6 +238,7 @@ h1,h2,h3,p{margin:0;font-weight:400}h1,h2,h3{text-wrap:balance}
   </div>
   <div class="vitrine" id="vitrine"><svg class="wave" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1000V14Q875 34 750 18T500 18T250 18T0 18Z"/></svg>
     <div id="vjogo"><div class="ticket" id="ticket"></div><button class="btn claro" id="play">Jogar: pegue os dindins</button></div></div>
+  <div id="ar"></div><p class="balao" id="vbub" hidden></p>
 </section>
 
 <section id="menu" class="tela" hidden>
@@ -2808,7 +2820,7 @@ function redraw(){applyTheme();renderMenu();renderVitrine()}
 
 /* ---------- troca de telas e descanso ---------- */
 let mode='attract',idleT;
-function show(m){if(mode==='game'&&m!=='game')endGame(true);closePix(true);$('#trio').hidden=true;trio=null;$('#aviso').hidden=true;clearInterval(avisoT);
+function show(m){cancelaVoo();if(mode==='game'&&m!=='game')endGame(true);closePix(true);$('#trio').hidden=true;trio=null;$('#aviso').hidden=true;clearInterval(avisoT);
   if(m==='attract')kitClear();mode=m;for(const[k,id]of[['attract','#attract'],['menu','#menu'],['game','#game']])$(id).hidden=m!==k;
   if(m==='attract'){lastCall=Date.now();cena++;hero.pose('oficial');hero.cara('feliz');enfeite(hero)}if(m==='menu'){arruma();dock();calar()}poke()}
 function poke(){clearTimeout(idleT);idleT=setTimeout(parado,!$('#pix').hidden?180000:kitN()?90000:45000)}
@@ -2834,7 +2846,7 @@ function mimo(n,el,dizer,volta){let x0=0,y0=0,puxou=false,preso=false,segT,toque
     else if(n===hero&&ux>400&&uy<350){n.pose('segura');n.cara('esperta');n.balanca();dizer('Ei, esse é meu!')}
     else if(uy>306){n.pose('abraca');n.cara('risada');n.gelatina(1.4);dizer('Hihihi, cócegas!')}
     else{n.cara('surpresa');n.pula(46);dizer(falas()[k++%falas().length])}volta(2400)};
-  el.addEventListener('pointerdown',e=>{if(chovendo&&n===guide)return;cena++;vez++;x0=e.clientX;y0=e.clientY;puxou=preso=false;el.setPointerCapture(e.pointerId);clearTimeout(segT);
+  el.addEventListener('pointerdown',e=>{if(chovendo&&n===guide)return;if(n===hero&&voo)return pegou(e);cena++;vez++;x0=e.clientX;y0=e.clientY;puxou=preso=false;el.setPointerCapture(e.pointerId);clearTimeout(segT);
     segT=setTimeout(()=>{if(puxou)return;preso=true;volta.para();n.pose('abraca');n.cara('contente');n.brilha(7);n.vai({ex:1.05,ey:1.03});dizer('Abraço geladinho!')},480)});
   el.addEventListener('pointermove',e=>{if(!el.hasPointerCapture(e.pointerId))return;const dx=e.clientX-x0,dy=e.clientY-y0;
     if(!puxou&&!preso&&Math.hypot(dx,dy)>16){puxou=true;clearTimeout(segT);volta.para();n.pose('comemora');n.cara('risada');dizer(pick(['Êêêê!','Tô voando!','Pra onde a gente vai?']));el.style.zIndex=9}
@@ -2843,6 +2855,91 @@ function mimo(n,el,dizer,volta){let x0=0,y0=0,puxou=false,preso=false,segT,toque
     else if(preso){n.vai({ex:1,ey:1});volta(900)}else if(valeu)cutuca(e.clientX,e.clientY);puxou=preso=false};
   el.addEventListener('pointerup',e=>{if(!el.hasPointerCapture(e.pointerId))return;solta(e,true)});el.addEventListener('pointercancel',e=>solta(e,false));
   el.addEventListener('click',e=>{if(e.detail===0)cutuca(...center(el))})}
+
+/* ---------- voos da tela inicial: ela sai do cantinho e passeia pela tela inteira ---------- */
+// voo = estado do voo em andamento (null quando ela está em casa). x e y são o meio dela, em fração da tela; s é o tamanho; g é o giro.
+let voo=null;
+const ar=$('#ar'),vbub=$('#vbub'),heroEl=$('#heroNuv'),LW=()=>innerWidth,LH=()=>innerHeight;
+function poe(p){const v=voo;if(!v)return;v.p=p;heroEl.style.transform=`translate(${(p.x*LW()-v.casa[0]).toFixed(1)}px,${(p.y*LH()-v.casa[1]).toFixed(1)}px) rotate(${(p.g+v.inc).toFixed(2)}deg) scale(${p.s.toFixed(3)})`;
+  // o balão acompanha e nunca sai da tela; sem lugar em cima, vai pro lado
+  if(!vbub.hidden){const w=vbub.offsetWidth,h=vbub.offsetHeight,m=12,x=p.x*LW(),y=p.y*LH(),ny=v.h*p.s*.5,nx=v.w*p.s*.5,cima=y-ny-h-8;let bx=x-w/2,by=cima;
+    if(cima<m&&!v.perto){bx=x<LW()/2?x+nx*.92:x-nx*.92-w;by=y-h/2}
+    vbub.style.transform=`translate(${Math.max(m,Math.min(LW()-w-m,bx)).toFixed(1)}px,${Math.max(m,Math.min(LH()-h-m,by)).toFixed(1)}px)`}
+  v.junto?.(p)}
+function diz(t,ms=3200){if(!voo)return heroSay(t,ms);vbub.hidden=false;balao(vbub,t);hero.fala(t,1400);poe(voo.p);clearTimeout(voo.bt);voo.bt=setTimeout(()=>vbub.hidden=true,ms)}
+// nuvenzinhas que ficam pra trás
+function fumaca(x,y,s){if(ar.childElementCount>16)return;const e=document.createElement('i');e.className='puf';e.style.cssText=`left:${x}px;top:${y}px;width:${(5.4*s).toFixed(2)}rem`;ar.append(e);
+  anim(e,[{transform:'translate(-50%,-50%) scale(.5)',opacity:.95},{transform:`translate(-50%,-20%) scale(1.15)`,opacity:.8,offset:.45},{transform:'translate(-50%,10%) scale(.2)',opacity:0}],{duration:1100,easing:'ease-out',fill:'forwards'}).then(()=>e.remove())}
+const curva=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
+// voa por uma lista de pontos sem parar em nenhum; freia só nas pontas pedidas
+function voa(pontos,dur,{sai=true,chega=true}={}){const v=voo;if(!v||v.fim)return Promise.resolve(false);const P=[v.p,...pontos.map(q=>({x:v.p.x,y:v.p.y,s:1,g:0,...q}))],n=P.length-1,at=i=>P[Math.max(0,Math.min(n,i))];
+  let ux=v.p.x*LW(),uy=v.p.y*LH(),ut=0,puf=0;
+  return new Promise(ok=>{const t0=performance.now();const q=t=>{if(v!==voo||v.fim)return ok(false);if(!v.vale()){v.fim=true;return ok(false)}
+    let u=Math.min(1,Math.max(0,(t-t0)/dur));const e=sai&&chega?u*u*(3-2*u):sai?u*u*(2-u):chega?1-(1-u)*(1-u)*(1+u):u,k=Math.min(n-1,Math.floor(e*n)),f=e*n-k,p={};
+    for(const c of['x','y','s','g'])p[c]=curva(at(k-1)[c],at(k)[c],at(k+1)[c],at(k+2)[c],f);
+    const X=p.x*LW(),Y=p.y*LH(),dt=Math.max(8,t-ut),vx=ut?(X-ux)/dt:0,vel=ut?Math.hypot(X-ux,Y-uy)/dt:0;ux=X;uy=Y;ut=t;
+    v.inc+=(Math.max(-17,Math.min(17,vx*15))*(1-Math.min(1,Math.abs(p.g)/40))-v.inc)*Math.min(1,dt/140);poe(p);
+    if(vel>.25&&t-puf>95){puf=t;fumaca(X-vx*70,Y+v.h*p.s*.26,p.s)}
+    if(u<1)requestAnimationFrame(q);else ok(true)};requestAnimationFrame(q)})}
+const paira=async ms=>{const v=voo;for(let t=0;t<ms&&v&&v===voo&&!v.fim;t+=100){if(!v.vale())v.fim=true;await wait(100)}return!!v&&v===voo&&!v.fim};
+const vaiPra=p=>{if(voo&&!voo.fim)poe({x:.5,y:.5,s:1,g:0,...p})};
+const casa=()=>({x:voo.casa[0]/LW(),y:voo.casa[1]/LH(),s:1,g:0});
+async function decola(cena_,vale){if(calm)return;heroEl.style.transform='';const r=heroEl.getBoundingClientRect();
+  voo={casa:[r.left+r.width/2,r.top+r.height/2],w:r.width,h:r.height,inc:0,vale,fim:false};voo.p=casa();const v=voo;heroEl.classList.add('voando');$('#hbub').classList.add('mudo');clearTimeout(hbT);
+  try{await cena_()}finally{if(voo===v)await pousa()}}
+// volta pro lugar, venha de onde vier; se a tela mudou, some com tudo na hora
+async function pousa(){const v=voo;if(!v)return;clearTimeout(v.bt);vbub.hidden=true;v.limpa?.();v.junto=null;
+  if(mode==='attract'){const g=((v.p.g%360)+540)%360-180,de=`translate(${v.p.x*LW()-v.casa[0]}px,${v.p.y*LH()-v.casa[1]}px) rotate(${g+v.inc}deg) scale(${v.p.s})`,longe=Math.hypot(v.p.x*LW()-v.casa[0],v.p.y*LH()-v.casa[1]);
+    heroEl.style.transform='';if(longe>3||v.p.s!==1){await anim(heroEl,[{transform:de},{transform:'none'}],{duration:Math.min(850,350+longe*.7),easing:'cubic-bezier(.3,1.25,.5,1)'});if(voo===v&&mode==='attract')hero.amassa(1)}}
+  if(voo===v)voo=null;heroEl.style.transform='';heroEl.classList.remove('voando');ar.replaceChildren()}
+function cancelaVoo(){const v=voo;if(!v)return;v.fim=true;clearTimeout(v.bt);v.limpa?.();voo=null;vbub.hidden=true;heroEl.getAnimations().forEach(a=>a.cancel());heroEl.style.transform='';heroEl.classList.remove('voando');ar.replaceChildren()}
+// pegaram ela no ar! Mas botão embaixo dela continua valendo: o pedido vem primeiro
+async function pegou(e){const v=voo,b=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.matches?.('#attract .btn'));if(b)return b.click();if(v.pega)return;v.pega=true;v.fim=true;v.junto=null;v.limpa?.();
+  hero.cara('estrelas');hero.pose('comemora');hero.brilha(7);diz(pick(['Me pegou!','Aaah, que mão rápida!','Peguei carona na sua mão!']),2600);await hero.gira();if(voo===v)await pousa();if(mode!=='attract')return;
+  hero.pose('apontaBaixo');hero.cara('risada');heroSay('Quem me pega escolhe o sabor. Vai lá!',3600);$('#cta').classList.add('chama');setTimeout(()=>$('#cta').classList.remove('chama'),3200);heroVolta(3400)}
+
+const VOOS=[
+  // dá a volta na tela, sai de um lado, entra pelo outro e faz um looping
+  async()=>{hero.pose('comemora');hero.cara('risada');diz('Olha eu voando!',2200);if(!await voa([{x:.9,y:.2,s:.8},{x:1.3,y:.3,s:.8}],1500,{chega:false}))return;
+    vaiPra({x:-.25,y:.62,s:.75});const L=[];for(let i=1;i<=8;i++){const a=i/8*2*Math.PI;L.push({x:.42+.13*Math.sin(a),y:.46+.2*Math.cos(a),s:.75,g:-360*i/8})}
+    if(!await voa([{x:.15,y:.68,s:.75},{x:.42,y:.66,s:.75},...L],3000,{sai:false,chega:false}))return;poe({...voo.p,g:0});
+    if(!await voa([{x:.62,y:.4,s:.85},casa()],1100,{sai:false}))return;hero.amassa(1.2);diz('Ufa, que calor! Agora só um dindin.',3000);hero.cara('contente');hero.pose('oficial');await paira(2600)},
+  // chega bem perto e bate no vidro
+  async()=>{const v=voo;hero.pose('comemora');hero.cara('esperta');if(!await voa([{x:.6,y:.3,s:.55},{x:.5,y:.4,s:.5}],1100))return;hero.cara('surpresa');v.perto=true;const s=Math.min(LW()*.86/v.w,LH()*.74/v.h);
+    if(!await voa([{x:.5,y:.61,s}],520))return;hero.amassa(1.5);treme();hero.pose('oi');if(!await paira(420))return;
+    for(let i=0;i<2;i++){treme();hero.amassa(.7);if(!await paira(330))return}hero.cara('curiosa');diz(pick(['Toc, toc! Tem alguém com calor aí?','Psiu! Você mesmo. Já tomou dindin hoje?']),3300);hero.acena(4);if(!await paira(3200))return;
+    hero.cara('risada');v.perto=false;await voa([{x:.6,y:.42,s:1.2},casa()],1100)},
+  // desce na vitrine, pega um sabor e traz pro meio da tela
+  async()=>{const v=voo,cs=[...document.querySelectorAll('.vit')].filter(e=>e.offsetWidth),c=pick(cs);if(!c)return;const f=itemOf(c.dataset.id),r=c.getBoundingClientRect(),k=c.cloneNode(true),px=(r.left+r.width/2)/LW(),alto=v.h*.62;
+    hero.pose('apontaBaixo');hero.cara('esperta');diz('Deixa eu te mostrar um…',1500);if(!await voa([{x:px,y:.3,s:.62},{x:px,y:(r.top-alto*.32)/LH(),s:.62}],1300))return;
+    k.className='vit levado';k.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;ar.append(k);c.style.visibility='hidden';let gz=1;hero.pose('abraca');hero.amassa(.7);
+    v.limpa=()=>{c.style.visibility='';k.remove()};const meio=.5,alvo=1.5,py0=v.p.y;
+    v.junto=p=>{gz=1+(alvo-1)*Math.max(0,Math.min(1,(py0-p.y)/(py0-.235)));k.style.transform=`translate(${p.x*LW()-r.left-r.width/2}px,${p.y*LH()+alto*.32-r.top}px) rotate(${(-v.inc*.6).toFixed(1)}deg) scale(${gz.toFixed(3)})`};v.junto(v.p);
+    if(!await voa([{x:(px+meio)/2,y:.32,s:.68},{x:meio,y:.235,s:.68}],1500))return;hero.pose('pronta');hero.cara('risada');diz(`${curto(f)} por ${real(f.preco)}. Toca nele!`,3600);if(!await paira(3600))return;
+    hero.cara('feliz');if(!await voa([{x:(px+meio)/2,y:.34,s:.66},{x:px,y:py0,s:.62}],1300))return;v.junto=null;v.limpa();v.limpa=null;hero.pose('comemora');await voa([{x:(px+casa().x)/2,y:.36,s:.8},casa()],1000)},
+  // passa puxando a faixa, igual aos aviõezinhos da praia
+  async()=>{const v=voo;hero.pose('comemora');hero.cara('risada');diz('Já volto!',1200);if(!await voa([{x:.88,y:.3,s:.85},{x:1.3,y:.12,s:.7}],1200,{chega:false}))return;
+    const c=calc().r,t=st.promo&&c.desc>0?`Leve ${c.qtd}, ganhe ${real(c.desc)}`.replace(/\u00a0/g,' ')+' de desconto!':'Tem dindin geladinho aqui!',fx=faixa(t),W=fx.larg;ar.append(fx.el);v.limpa=()=>fx.el.remove();
+    v.junto=p=>fx.anda(p.x*LW()-v.w*p.s*.36,p.y*LH()+v.h*p.s*.12);vaiPra({x:-.2,y:.4,s:.7});const fim=1+(W+v.w)/LW();
+    const pts=[];for(let i=1;i<=6;i++)pts.push({x:-.2+(fim+.2)*i/6,y:.4+(i%2?-.045:.045),s:.7});if(!await voa(pts,Math.max(6500,(fim+.2)*LW()*3.6),{sai:false,chega:false}))return;v.limpa();v.limpa=v.junto=null;
+    vaiPra({x:casa().x,y:-.35});voo.inc=0;hero.cara('contente');if(!await voa([casa()],900))return;hero.amassa(1.4);hero.cara('risada');diz(`Leu a faixa? Aproveita!`,2600);await paira(2400)},
+  // brinca de esconder nas beiradas
+  async()=>{const v=voo;hero.pose('comemora');hero.cara('esperta');diz('Não me perde de vista!',1500);if(!await voa([{x:.55,y:.2,s:.8},{x:-.3,y:.3,s:.9}],1400,{chega:false}))return;if(!await paira(700))return;
+    hero.pose('oi');vaiPra({x:-.3,y:.5,s:1.15,g:26});if(!await voa([{x:.07,y:.5,s:1.15,g:26}],700))return;diz('Psiu! Aqui!',1500);if(!await paira(1500))return;hero.cara('risada');if(!await voa([{x:-.3,y:.5,s:1.15,g:26}],450))return;if(!await paira(500))return;
+    vaiPra({x:.5,y:-.35,s:1.15,g:180});hero.cara('surpresa');if(!await voa([{x:.5,y:v.h*.36/LH(),s:1.15,g:180}],750))return;diz('Achou! Tô de cabeça pra baixo!',2300);hero.balanca();if(!await paira(2300))return;
+    hero.cara('risada');await voa([{x:.6,y:.25,s:1,g:270},{...casa(),g:360}],950)}
+];
+function treme(){anim($('#attract'),[{transform:'none'},{transform:'translate(.35rem,.5rem)'},{transform:'translate(-.25rem,-.2rem)'},{transform:'none'}],{duration:220})}
+// faixa de tecido com o texto acompanhando a onda
+function faixa(t){const R=parseFloat(getComputedStyle(document.documentElement).fontSize),fs=3.3*R,H=5.6*R,ns='http://www.w3.org/2000/svg',m=document.createElement('canvas').getContext('2d');m.font=`700 ${fs}px ${getComputedStyle($('#cta')).fontFamily}`;
+  const L=m.measureText(t).width+4*R,corda=3*R,el=document.createElementNS(ns,'svg');el.setAttribute('class','faixa');el.innerHTML=`<path class="corda"/><path class="som"/><path class="pano"/><path id="fxl" fill="none"/><text style="font-size:${fs}px"><textPath href="#fxl" startOffset="50%">${esc(t)}</textPath></text>`;
+  const [cor,som,pano,linha]=el.querySelectorAll('path'),hist=[];
+  return{el,larg:L+corda+2*R,anda(x,y){const tt=performance.now()/1000;hist.unshift([x,y]);if(hist.length>400)hist.pop();
+    // cada pedaço do pano passa por onde ela já passou
+    const alt=X=>{for(const h of hist)if(h[0]<=X)return h[1];return hist[hist.length-1][1]},N=26,c=[];for(let i=0;i<=N;i++){const d=corda+L*i/N,X=x-d;c.push([X,alt(X)+Math.sin(d/R/5.2+tt*4.6)*.62*R*Math.min(1,.35+i/N)])}
+    const pt=(q,k)=>q.map(([a,b],i)=>(i?'L':k)+a.toFixed(1)+' '+b.toFixed(1)).join(''),cimaP=c.map(([a,b])=>[a,b-H/2]),baixoP=c.map(([a,b])=>[a,b+H/2]).reverse(),u=c[N],d=pt(cimaP,'M')+`L${u[0]-2.6*R} ${u[1]-H/2}L${u[0]-R} ${u[1]}L${u[0]-2.6*R} ${u[1]+H/2}`+pt(baixoP,'L')+'Z';
+    pano.setAttribute('d',d);som.setAttribute('d',d);cor.setAttribute('d',`M${x} ${y}L${c[0][0]} ${c[0][1]-H/2}M${x} ${y}L${c[0][0]} ${c[0][1]+H/2}`);linha.setAttribute('d',pt(c.map(([a,b])=>[a,b+fs*.34]).reverse(),'M'))}}}
+ar.addEventListener('click',e=>{const k=e.target.closest('.levado');if(k){const alvo=document.querySelector(`#vitrine .vit[data-id="${CSS.escape(k.dataset.id)}"]`);cancelaVoo();alvo?.click()}});
 
 /* ---------- roteiro da tela inicial: uma cena de cada vez; qualquer toque nela interrompe ---------- */
 let cena=0;
@@ -2862,15 +2959,17 @@ const CENAS=[
   async()=>{if(!st.promo)return;heroSay(`Hoje tem promoção! ${st.promo}.`,5000);hero.pose('viva');hero.cara('risada');await hero.pula(50);await wait(2600)},
   async()=>{heroSay('Criançada, vem jogar comigo!');hero.pose('forca');hero.cara('risada');hero.olhaEm($('#play'),2600);await wait(2600)}
 ];
-let baralho=[],lastCall=Date.now();
-(async()=>{for(;;){await wait(3600+Math.random()*2000);if(mode==='attract'&&$('#admin').hidden&&$('#trio').hidden&&$('#pix').hidden&&!calling&&!document.hidden&&Date.now()-toque>4000){
+let baralho=[],voos=[],vezVoo=true,lastCall=Date.now();
+(async()=>{for(;;){await wait(3600+Math.random()*2000);if(mode==='attract'&&!voo&&$('#admin').hidden&&$('#trio').hidden&&$('#pix').hidden&&!calling&&!document.hidden&&Date.now()-toque>4000){
     if(Date.now()-lastCall>CALL_EVERY&&Date.now()-toque>8000){await bigCall();continue}
     if(!baralho.length)baralho=CENAS.map((_,i)=>i).sort(()=>Math.random()-.5);
-    const v=++cena,vale=()=>v===cena&&mode==='attract';heroVolta.para();enfeite(hero);await CENAS[baralho.pop()](vale);if(vale()){enfeite(hero);hero.pose('oficial');hero.cara('feliz');hero.sabor(null,1);hero.frente()}}
+    const v=++cena,vale=()=>v===cena&&mode==='attract';heroVolta.para();enfeite(hero);
+    // uma cena no lugar, um voo, uma cena no lugar, um voo…
+    if(vezVoo&&!calm){if(!voos.length)voos=VOOS.map((_,i)=>i).sort(()=>Math.random()-.5);await decola(VOOS[voos.pop()],vale)}else await CENAS[baralho.pop()](vale);vezVoo=!vezVoo;if(vale()){enfeite(hero);hero.pose('oficial');hero.cara('feliz');hero.sabor(null,1);hero.frente()}}
   else if(mode==='menu'&&!falando&&!chovendo&&Date.now()-toque>9000&&$('#pix').hidden&&$('#trio').hidden&&$('#aviso').hidden){
     if(Math.random()<.5){const b=pick([...document.querySelectorAll('.item:not(.out)')]);if(b){const f=itemOf(b.dataset.id);guide.olhaEm(b,2600);guide.pose('mostra');guideSay(`Já provou o de ${curto(f)}?`,3200);b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),1900);guiaVolta(2800)}}
     else guideSay(pick(['Na dúvida? Eu escolho pra você!','Aceitamos Pix. O valor já vai certinho.',...T.fala.slice(-1)]),3200)}}})();
-setInterval(()=>{if(mode==='attract'&&!calling&&!document.hidden)giraVitrine()},5000);
+setInterval(()=>{if(mode==='attract'&&!calling&&!voo&&!document.hidden)giraVitrine()},5000);
 
 /* ---------- "Escolhe pra mim" ---------- */
 let trio=null;

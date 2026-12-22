@@ -1,5 +1,5 @@
 {
-  "name": "Nuv Dindins — Totem",
+  "name": "Totem Nuv Dindins",
   "short_name": "Nuv Totem",
   "description": "Cardápio interativo da Nuv Dindins para o tablet da barraca.",
   "lang": "pt-BR",
@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#4A388E",
-  "theme_color": "#4A388E",
+  "background_color": "#0071EB",
+  "theme_color": "#0071EB",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},

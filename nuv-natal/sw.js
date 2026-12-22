@@ -1,7 +1,16 @@
 /* Nuv Totem — funciona offline.
    Busca a versão nova na internet (até 3 s); se não houver rede, usa a cópia salva no tablet. */
-const CACHE = 'nuv-totem-v1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'nuv-totem-v2';
+const FILES = ['./', './index.html', './nuv.js?v=1', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+  './fotos/maracuja.webp',
+  './fotos/morango-nutella.webp',
+  './fotos/morango.webp',
+  './fotos/ninho-geleia.webp',
+  './fotos/ninho-nutella.webp',
+  './fotos/ninho-oreo.webp',
+  './fotos/ovomaltine.webp',
+  './fotos/pave.webp',
+  './fotos/pudim.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

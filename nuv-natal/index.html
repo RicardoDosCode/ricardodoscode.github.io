@@ -2911,10 +2911,10 @@ const VOOS=[
     hero.cara('risada');v.perto=false;await voa([{x:.6,y:.42,s:1.2},casa()],1100)},
   // desce na vitrine, pega um sabor e traz pro meio da tela
   async()=>{const v=voo,cs=[...document.querySelectorAll('.vit')].filter(e=>e.offsetWidth),c=pick(cs);if(!c)return;const f=itemOf(c.dataset.id),r=c.getBoundingClientRect(),k=c.cloneNode(true),px=(r.left+r.width/2)/LW(),alto=v.h*.62;
-    hero.pose('apontaBaixo');hero.cara('esperta');diz('Deixa eu te mostrar um…',1500);if(!await voa([{x:px,y:.3,s:.62},{x:px,y:(r.top-alto*.32)/LH(),s:.62}],1300))return;
+    hero.pose('apontaBaixo');hero.cara('esperta');diz('Deixa eu te mostrar um…',1500);if(!await voa([{x:px,y:.3,s:.62},{x:px,y:(r.top-alto*.45)/LH(),s:.62}],1300))return;
     k.className='vit levado';k.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;ar.append(k);c.style.visibility='hidden';let gz=1;hero.pose('abraca');hero.amassa(.7);
     v.limpa=()=>{c.style.visibility='';k.remove()};const meio=.5,alvo=1.5,py0=v.p.y;
-    v.junto=p=>{gz=1+(alvo-1)*Math.max(0,Math.min(1,(py0-p.y)/(py0-.235)));k.style.transform=`translate(${p.x*LW()-r.left-r.width/2}px,${p.y*LH()+alto*.32-r.top}px) rotate(${(-v.inc*.6).toFixed(1)}deg) scale(${gz.toFixed(3)})`};v.junto(v.p);
+    v.junto=p=>{gz=1+(alvo-1)*Math.max(0,Math.min(1,(py0-p.y)/(py0-.235)));k.style.transform=`translate(${p.x*LW()-r.left-r.width/2}px,${p.y*LH()+alto*.45-r.top}px) rotate(${(-v.inc*.6).toFixed(1)}deg) scale(${gz.toFixed(3)})`};v.junto(v.p);
     if(!await voa([{x:(px+meio)/2,y:.32,s:.68},{x:meio,y:.235,s:.68}],1500))return;hero.pose('pronta');hero.cara('risada');diz(`${curto(f)} por ${real(f.preco)}. Toca nele!`,3600);if(!await paira(3600))return;
     hero.cara('feliz');if(!await voa([{x:(px+meio)/2,y:.34,s:.66},{x:px,y:py0,s:.62}],1300))return;v.junto=null;v.limpa();v.limpa=null;hero.pose('comemora');await voa([{x:(px+casa().x)/2,y:.36,s:.8},casa()],1000)},
   // passa puxando a faixa, igual aos aviõezinhos da praia

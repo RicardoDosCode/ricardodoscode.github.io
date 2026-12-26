@@ -458,7 +458,7 @@ const I18N = {
     w_about:"Sobre mim", w_projects:"Projetos", w_exp:"Experiência", w_edu:"Formação", w_skills:"Habilidades", w_likes:"Gostos", w_contact:"Contato", w_cv:"Currículo.pdf", w_settings:"Painel de controle",
     boot:["RicardoOS BIOS v1.1  (c) 2026 Ricardo Barbosa","Memória: 640K ... 64MB <ok>","Detectando periféricos: teclado, mouse, café <ok>","Carregando planilhas.sys <ok>","Carregando automacao.dll <ok>","Conectando ao Power BI <ok>","Montando /portfolio/projetos <ok>","Inicializando modulo_ia.exe  <dim>[em treinamento]</dim>","","Sistema pronto."],
     lblNow:"agora", lblBase:"base", lblStudy:"estudo", hNum:"em números", hPath:"trajetória",
-    goProjects:"Ver projetos", goContact:"Falar comigo", status:"perfil.txt · atualizado em nov/2026",
+    goProjects:"Ver projetos", goContact:"Falar comigo", status:"perfil.txt · atualizado em dez/2026",
     todos:"Todos", ia:"IA", automacao:"Automação", dados:"Dados",
     soon:"em breve", newProj:"próximo projeto", noneHere:"Nenhum projeto nesta categoria ainda.", projStatus:n=>`${n} item(ns)`,
     cPhone:"telefone", cEmail:"e-mail", cLinkedin:"linkedin", cGithub:"github", cInsta:"instagram da NUV", copy:"copiar", copied:"copiado!", open:"abrir ↗", ghSoon:"em breve",
@@ -483,7 +483,7 @@ const I18N = {
     w_about:"About me", w_projects:"Projects", w_exp:"Experience", w_edu:"Education", w_skills:"Skills", w_likes:"Likes", w_contact:"Contact", w_cv:"Resume.pdf", w_settings:"Control panel",
     boot:["RicardoOS BIOS v1.1  (c) 2026 Ricardo Barbosa","Memory: 640K ... 64MB <ok>","Detecting devices: keyboard, mouse, coffee <ok>","Loading spreadsheets.sys <ok>","Loading automation.dll <ok>","Connecting to Power BI <ok>","Mounting /portfolio/projects <ok>","Starting ai_module.exe  <dim>[in training]</dim>","","System ready."],
     lblNow:"now", lblBase:"based in", lblStudy:"studying", hNum:"by the numbers", hPath:"path",
-    goProjects:"See projects", goContact:"Get in touch", status:"profile.txt · updated nov/2026",
+    goProjects:"See projects", goContact:"Get in touch", status:"profile.txt · updated dec/2026",
     todos:"All", ia:"AI", automacao:"Automation", dados:"Data",
     soon:"coming soon", newProj:"next project", noneHere:"No projects in this category yet.", projStatus:n=>`${n} item(s)`,
     cPhone:"phone", cEmail:"e-mail", cLinkedin:"linkedin", cGithub:"github", cInsta:"NUV on Instagram", copy:"copy", copied:"copied!", open:"open ↗", ghSoon:"coming soon",
@@ -926,7 +926,7 @@ UI.skills = (w, body) => {
   const total = cats.reduce((n,c)=>n+c.itens.length,0);
   body.innerHTML = `<div class="pad">
     <div class="toolbar" role="tablist">${cats.map((k,i)=>`<button role="tab" data-t="${i}" aria-pressed="${i===skillTab}">${esc(L(k.categoria))}</button>`).join("")}</div>
-    <div class="skillgrid">${c.itens.map(s=>`<div class="skill"><b>${esc(L(s.nome))}</b><span>${t("usedAt")}: ${esc(L(s.onde))}</span></div>`).join("")}</div>
+    <div class="skillgrid">${c.itens.map(s=>`<div class="skill"><b>${esc(L(s.nome))}</b>${s.onde?`<span>${t("usedAt")}: ${esc(L(s.onde))}</span>`:""}</div>`).join("")}</div>
     <h3 class="sec-h" style="margin-top:6px">${t("learning")}</h3>
     ${(DATA.aprendendo||[]).map(a=>`<div class="learning"><b style="font-family:var(--f-display);color:var(--blue)">${esc(L(a.nome))}</b><span style="color:var(--muted)">${esc(L(a.nota))}</span><div class="loadbar"><i></i></div></div>`).join("")}
   </div>`;
@@ -953,7 +953,7 @@ UI.contact = (w, body) => {
   const rows = [
     ["cPhone", p.telefone, "copy"],
     ["cEmail", p.email, "copy"],
-    ["cLinkedin", "ricardo-carneiro-barbosa", p.linkedin],
+    ["cLinkedin", p.linkedin.replace("https://www.","").replace(/\/$/,""), p.linkedin],
     ["cGithub", p.github ? p.github.replace("https://","") : t("ghSoon"), p.github || ""],
     ["cInsta", "@nuvgourmet", p.instagramNuv || ""]
   ];

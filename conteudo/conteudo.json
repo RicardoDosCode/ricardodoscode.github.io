@@ -4,7 +4,7 @@
     "nomeCurto": "Ricardo Barbosa",
     "telefone": "(85) 98716-2579",
     "email": "riclol321@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/ricardo-carneiro-barbosa-24990724a/",
+    "linkedin": "https://www.linkedin.com/in/ricardocarneirob",
     "github": "https://github.com/RicardoDosCode",
     "cargo": {
       "pt": "Dados & Automação",
@@ -15,8 +15,8 @@
       "en": "next step: AI"
     },
     "agora": {
-      "pt": "Estagiário de Dados · Giga+",
-      "en": "Data Intern · Giga+"
+      "pt": "Estagiário de Dados e Automação · Giga+",
+      "en": "Data & Automation Intern · Giga+"
     },
     "cidade": {
       "pt": "Fortaleza, CE · Brasil",
@@ -91,8 +91,8 @@
     {
       "empresa": "Giga+",
       "cargo": {
-        "pt": "Estagiário de Dados · Fiscal",
-        "en": "Data Intern · Tax"
+        "pt": "Estagiário de Dados e Automação",
+        "en": "Data & Automation Intern"
       },
       "inicio": "2026-10",
       "fim": null,
@@ -120,7 +120,7 @@
       ],
       "ferramentas": [
         "SAP Business One",
-        "ROIT",
+        "Python",
         "Excel",
         "Power BI",
         "Databricks",
@@ -137,12 +137,12 @@
       "inicio": "2025-08",
       "fim": "2026-07",
       "local": {
-        "pt": "Fortaleza, CE · Norte e Nordeste",
-        "en": "Fortaleza · North & Northeast Brazil"
+        "pt": "Fortaleza, CE · Nordeste",
+        "en": "Fortaleza · Northeast Brazil"
       },
       "resumo": {
-        "pt": "Fui efetivado depois de me destacar em Gente e Gestão. No escritório regional, acompanhava KPIs de Trade de CDDs, CDLs e revendas de todo o Norte e Nordeste, e cuidava do envio de materiais para operações e pontos de venda com base em dados.",
-        "en": "I was hired full-time after standing out in People & Management. At the regional office I tracked Trade KPIs for distribution centers, logistics centers and resellers across the North and Northeast, and managed data-driven shipping of materials to operations and points of sale."
+        "pt": "Fui efetivado depois de me destacar em Gente e Gestão. No escritório regional, acompanhava KPIs de Trade de CDDs, CDLs e revendas de todo o Nordeste, e cuidava do envio de materiais para operações e pontos de venda com base em dados.",
+        "en": "I was hired full-time after standing out in People & Management. At the regional office I tracked Trade KPIs for distribution centers, logistics centers and resellers across the Northeast, and managed data-driven shipping of materials to operations and points of sale."
       },
       "destaques": [
         {
@@ -161,6 +161,9 @@
       "ferramentas": [
         "Power BI",
         "Excel",
+        "SAP",
+        "Databricks",
+        "Python",
         "PowerPoint",
         "Canva"
       ]
@@ -202,6 +205,43 @@
         "PowerPoint",
         "Canva",
         "Office"
+      ]
+    },
+    {
+      "empresa": "Farmácias Pague Menos",
+      "cargo": {
+        "pt": "Estagiário de Controladoria Jurídica",
+        "en": "Controllership Intern · Legal"
+      },
+      "inicio": "2023-09",
+      "fim": "2024-06",
+      "local": {
+        "pt": "Fortaleza, CE",
+        "en": "Fortaleza, Brazil"
+      },
+      "resumo": {
+        "pt": "Acompanhava o orçado x realizado junto com vários setores, para o gasto real ficar o mais perto possível do planejado, e mostrava os números da controladoria para a liderança.",
+        "en": "I tracked budget versus actuals with several departments, to keep real spending as close to the plan as possible, and presented the controllership numbers to leadership."
+      },
+      "destaques": [
+        {
+          "pt": "Dei suporte aos setores no orçado x realizado, e cerca de 97% deles fecharam dentro do orçamento.",
+          "en": "Supported departments on budget versus actuals, and about 97% of them closed within budget."
+        },
+        {
+          "pt": "Fiz de 30 a 60 lançamentos por dia no SAP e a conciliação das despesas jurídicas.",
+          "en": "Posted 30 to 60 SAP entries a day and reconciled legal expenses."
+        },
+        {
+          "pt": "Criei 2 dashboards no Power BI e mais de 30 apresentações para a diretoria e a gerência.",
+          "en": "Built 2 Power BI dashboards and 30+ presentations for directors and managers."
+        }
+      ],
+      "ferramentas": [
+        "SAP",
+        "Excel",
+        "Power BI",
+        "Canva"
       ]
     },
     {
@@ -356,8 +396,8 @@
             "en": "Startup Fair"
           },
           "descricao": {
-            "pt": "Um dia de estandes na faculdade para startups do Ceará apresentarem seus negócios e buscarem talentos.",
-            "en": "A day of booths on campus for startups from Ceará to pitch and find talent."
+            "pt": "Três dias de estandes na faculdade para startups do Ceará apresentarem seus negócios e buscarem talentos.",
+            "en": "Three days of booths on campus for startups from Ceará to pitch and find talent."
           },
           "metricas": [
             {
@@ -435,11 +475,11 @@
       "itens": [
         {
           "nome": "Excel avançado",
-          "onde": "Giga+ · Ambev · Exército"
+          "onde": "Giga+ · Ambev · Pague Menos · Exército"
         },
         {
           "nome": "Power BI",
-          "onde": "Giga+ · Ambev"
+          "onde": "Giga+ · Ambev · Pague Menos"
         },
         {
           "nome": "SQL",
@@ -447,21 +487,18 @@
         },
         {
           "nome": "Python",
-          "onde": {
-            "pt": "Bootcamp · dados",
-            "en": "Bootcamp · data"
-          }
+          "onde": "Giga+ · Ambev · Bootcamp"
         },
         {
           "nome": "Databricks",
-          "onde": "Giga+"
+          "onde": "Giga+ · Ambev"
         },
         {
           "nome": {
             "pt": "Dashboards & KPIs",
             "en": "Dashboards & KPIs"
           },
-          "onde": "Giga+ · Ambev"
+          "onde": "Giga+ · Ambev · Pague Menos"
         }
       ]
     },
@@ -476,8 +513,8 @@
           "onde": "Giga+"
         },
         {
-          "nome": "ROIT",
-          "onde": "Giga+"
+          "nome": "SAP",
+          "onde": "Ambev · Pague Menos"
         },
         {
           "nome": {
@@ -529,10 +566,9 @@
       "itens": [
         {
           "nome": {
-            "pt": "Inglês avançado (C1)",
-            "en": "Advanced English (C1)"
-          },
-          "onde": "EF SET"
+            "pt": "Inglês avançado",
+            "en": "Advanced English"
+          }
         },
         {
           "nome": {
@@ -543,7 +579,7 @@
         },
         {
           "nome": "Canva",
-          "onde": "Ambev"
+          "onde": "Ambev · Pague Menos"
         },
         {
           "nome": {
@@ -614,7 +650,7 @@
       },
       "itens": [
         {
-          "nome": "Data Analytics Pro",
+          "nome": "Google Data Analytics",
           "onde": "Google"
         },
         {
